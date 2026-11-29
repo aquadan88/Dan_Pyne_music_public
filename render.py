@@ -16,6 +16,8 @@ Spec keys:
   gigs:   [{"date":"2026-11-14","venue":"The Wine Mill","city":"Peninsula, OH","time":"6-9 PM",
             "address":"4964 Akron-Cleveland Rd, Peninsula"}]
   month:  "November" (monthly only; defaults to the first gig's month)
+  minimal style only: "detail": file in details/ for the sharp left strip (default guitar-farmers.jpg);
+          "photo" is used blurred as the backdrop; "today": true prints TODAY instead of the weekday.
 
 Photo notes (prefer the live shots; they look best):
   greenwall-singing    close-up singing with guitar, color. Great everywhere (goldframe, editorial,
@@ -24,6 +26,8 @@ Photo notes (prefer the live shots; they look best):
                        sunset, story spotlight.
   hob-stage-bw         B&W live shot, faded at the bottom. Spotlight, neon, bigtype.
   riverfront-portrait-1/2  older non-performance portraits (jacket). Use least often.
+  minimal style: blurred backdrop from any photo (greenwall-singing/farmers-singing-hat look best)
+                 plus the sharp detail strip from details/ (swap in a better guitar close-up when Dan adds one).
 """
 import json, sys, html, datetime, pathlib
 
@@ -47,7 +51,7 @@ def fontface():
     f = lambda fam, file: f"@font-face{{font-family:'{fam}';src:url('file://{FONTS/file}');font-weight:100 900;}}"
     return "".join([f("Bebas","BebasNeue-Regular.ttf"), f("Oswald","Oswald-VF.ttf"), f("Playfair","PlayfairDisplay-VF.ttf"),
         f("Vibes","GreatVibes-Regular.ttf"), f("Mont","Montserrat-VF.ttf"), f("Anton","Anton-Regular.ttf"),
-        f("Kaushan","KaushanScript-Regular.ttf"), f("Corm","CormorantGaramond-VF.ttf")])
+        f("Kaushan","KaushanScript-Regular.ttf"), f("Corm","CormorantGaramond-VF.ttf"), f("Sacr","Sacramento-Regular.ttf")])
 
 GRAIN = ("url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>"
          "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/>"
@@ -301,17 +305,56 @@ def monthly(s, gigs, style):
 {cut_img(s, 1000, 790, 96)}<div class="L"><div class="k">ON STAGE THIS MONTH</div>{rows}</div>
 <div class="ft">{social('#f6efe2','#e0884a','700 28px Mont',4)}</div><div class="grain" style="opacity:.22;mix-blend-mode:multiply"></div></div>"""
 
+
+# ======================= MINIMAL (no cutout; blurred backdrop + sharp detail) =======================
+def _minimal(s, g, story=False):
+    dt, dow, mon, day = dateparts(g)
+    det = "file://" + str(ROOT / "details" / (s.get("detail") or "guitar-farmers.jpg"))
+    today = datetime.date.today() == dt
+    big = ("TONIGHT" if story else "TODAY") if (story or s.get("today")) else dt.strftime("%A").upper()
+    sub = f"{dt.strftime('%B').upper()} {day}"
+    H = 1920 if story else 1350
+    sc = 1.25 if story else 1.0
+    px = lambda v: f"{int(v*sc)}px"
+    venue = e(g["venue"]); vfs = 96 if len(g["venue"]) <= 14 else (82 if len(g["venue"]) <= 20 else 68)
+    return f"""<style>
+.c{{background:#1a120c}}
+.bgp{{filter:blur(26px) brightness(.42) saturate(1.15) sepia(.25)}}
+.warm{{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(255,170,90,.18),rgba(0,0,0,0) 60%),linear-gradient(90deg,rgba(20,12,8,.0) 30%,rgba(20,12,8,.35))}}
+.det{{position:absolute;left:0;top:0;width:{'40%' if story else '38%'};height:100%;object-fit:cover;object-position:40% 45%;
+  -webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 100%);filter:saturate(1.05) contrast(1.05)}}
+.T{{position:absolute;right:{px(50)};top:0;bottom:0;width:{'62%' if story else '64%'};display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f6efe6}}
+.sig{{font:400 {'150px' if story else '150px'}/0.9 Sacr;white-space:nowrap;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.4);margin-bottom:{px(4)}}}
+.sig-u{{width:62%;height:3px;background:#f6efe6;border-radius:3px;transform:rotate(-3deg);margin:-{px(10)} 0 {px(24)} {px(60)};opacity:.9}}
+.lah{{font:500 {px(28)} Mont;letter-spacing:{px(8)}}}
+.rule{{width:{px(130)};height:2px;background:rgba(246,239,230,.7);margin:{px(38)} 0}}
+.v{{font:500 {px(vfs)}/1.04 Playfair;max-width:92%}}
+.orn{{display:flex;align-items:center;gap:{px(22)};margin:{px(22)} 0 {px(8)}}}.orn i{{width:{px(90)};height:2px;background:rgba(246,239,230,.6)}}
+.orn span{{font-size:{px(40)};color:#f6efe6}}
+.cty{{font:italic 500 {px(40)} Playfair;color:#efe2cf}}
+.big{{font:500 {px(84)}/1 Mont;letter-spacing:{px(10)};margin-top:{px(40)}}}
+.d2{{font:500 {px(44)} Mont;letter-spacing:{px(8)};margin-top:{px(10)}}}
+.tm{{font:500 {px(50)} Mont;letter-spacing:{px(5)};margin-top:{px(10)}}}
+.ft{{position:absolute;left:0;right:0;bottom:{px(36)}}}
+</style><div class="c"><img class="bgp" src="{s['_photo']}"><div class="warm"></div><img class="det" src="{det}">
+<div class="T"><div class="sig">Dan Pyne</div><div class="sig-u"></div><div class="lah">LIVE ACOUSTIC HITS</div><div class="rule"></div>
+<div class="v">{venue}</div><div class="orn"><i></i><span>♫</span><i></i></div><div class="cty">{e(g['city'])}</div>
+<div class="big">{big}</div><div class="d2">{sub}</div><div class="tm">{e(g['time']).replace('-',' – ')}</div></div>
+<div class="ft">{social('#f6efe6','#f6efe6','500 26px Mont',4)}</div><div class="grain" style="opacity:.1"></div></div>"""
+
 # ======================= BUILD =======================
 def build(s):
     stem = pathlib.Path(s["photo"]).stem
     s["_photo"] = "file://" + str(PHOTOS / f"{stem}.jpg")
     cut = CUTS / f"{stem}.png"
-    if not cut.exists(): raise SystemExit(f"missing cutout {cut}; run: python3 render.py --cutout {stem}")
+    if not cut.exists() and s.get("style") != "minimal": raise SystemExit(f"missing cutout {cut}; run: python3 render.py --cutout {stem}")
     s["_cut"] = "file://" + str(cut)
     k, gigs = s["kind"], s["gigs"]
     if k == "solo":
-        body = {"spotlight": solo_spotlight, "goldframe": solo_goldframe, "neon": solo_neon, "editorial": solo_editorial}[s["style"]](s, gigs[0]); W, H = 1080, 1350
-    elif k == "story": body = story(s, gigs[0], s.get("style", "spotlight")); W, H = 1080, 1920
+        body = {"spotlight": solo_spotlight, "goldframe": solo_goldframe, "neon": solo_neon, "editorial": solo_editorial,
+                "minimal": _minimal}[s["style"]](s, gigs[0]); W, H = 1080, 1350
+    elif k == "story":
+        body = _minimal(s, gigs[0], story=True) if s.get("style") == "minimal" else story(s, gigs[0], s.get("style", "spotlight")); W, H = 1080, 1920
     elif k == "weekly": body = weekly(s, gigs, s["style"]); W, H = 1080, 1350
     elif k == "monthly": body = monthly(s, gigs, s["style"]); W, H = 1080, 1350
     else: raise SystemExit("unknown kind")

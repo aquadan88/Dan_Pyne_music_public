@@ -5,11 +5,13 @@
    "spotlight",
    "goldframe",
    "neon",
-   "editorial"
+   "editorial",
+   "minimal"
   ],
   "story": [
    "spotlight",
-   "navy"
+   "navy",
+   "minimal"
   ],
   "weekly": [
    "bigtype",
