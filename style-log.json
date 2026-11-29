@@ -32,7 +32,11 @@
    "date": "2026-11-27"
   },
   "weekly": null,
-  "monthly": null
+  "monthly": {
+   "style": "editorial",
+   "photo": "farmers-singing-hat",
+   "date": "2026-12-01"
+  }
  },
  "history": [
   {
@@ -61,6 +65,13 @@
    "venue": "House of Blues",
    "type": "story",
    "style": "spotlight",
+   "photo": "farmers-singing-hat"
+  },
+  {
+   "date": "2026-12-01",
+   "venue": "December monthly (House of Blues)",
+   "type": "monthly",
+   "style": "editorial",
    "photo": "farmers-singing-hat"
   }
  ]

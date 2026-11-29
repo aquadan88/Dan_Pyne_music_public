@@ -1,0 +1,18 @@
+{
+ "kind": "monthly",
+ "style": "editorial",
+ "photo": "farmers-singing-hat",
+ "month": "December",
+ "gigs": [
+  {
+   "date": "2026-12-11",
+   "venue": "House of Blues",
+   "city": "Cleveland, OH",
+   "time": "9 PM-12 AM",
+   "address": "308 Euclid Ave, Cleveland"
+  }
+ ],
+ "cut": {
+  "x": 860
+ }
+}
