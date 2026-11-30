@@ -16,7 +16,7 @@ Spec keys:
   gigs:   [{"date":"2026-11-14","venue":"The Wine Mill","city":"Peninsula, OH","time":"6-9 PM",
             "address":"4964 Akron-Cleveland Rd, Peninsula"}]
   month:  "November" (monthly only; defaults to the first gig's month)
-  minimal style only: "detail": file in details/ for the sharp left strip (default guitar-farmers.jpg);
+  minimal style only: "detail": file in details/ for the sharp left strip (default guitar-closeup.jpg);
           "photo" is used blurred as the backdrop; "today": true prints TODAY instead of the weekday.
 
 Photo notes (prefer the live shots; they look best):
@@ -27,7 +27,8 @@ Photo notes (prefer the live shots; they look best):
   hob-stage-bw         B&W live shot, faded at the bottom. Spotlight, neon, bigtype.
   riverfront-portrait-1/2  older non-performance portraits (jacket). Use least often.
   minimal style: blurred backdrop from any photo (greenwall-singing/farmers-singing-hat look best)
-                 plus the sharp detail strip from details/ (swap in a better guitar close-up when Dan adds one).
+                 plus the sharp detail strip from details/. Default guitar-closeup.jpg is an AI-generated (Gemini) stock-style guitar,
+                 no people or branding; Instagram may add an "AI info" label to posts using it.
 """
 import json, sys, html, datetime, pathlib
 
@@ -309,7 +310,7 @@ def monthly(s, gigs, style):
 # ======================= MINIMAL (no cutout; blurred backdrop + sharp detail) =======================
 def _minimal(s, g, story=False):
     dt, dow, mon, day = dateparts(g)
-    det = "file://" + str(ROOT / "details" / (s.get("detail") or "guitar-farmers.jpg"))
+    det = "file://" + str(ROOT / "details" / (s.get("detail") or "guitar-closeup.jpg"))
     today = datetime.date.today() == dt
     big = ("TONIGHT" if story else "TODAY") if (story or s.get("today")) else dt.strftime("%A").upper()
     sub = f"{dt.strftime('%B').upper()} {day}"
@@ -321,7 +322,7 @@ def _minimal(s, g, story=False):
 .c{{background:#1a120c}}
 .bgp{{filter:blur(26px) brightness(.42) saturate(1.15) sepia(.25)}}
 .warm{{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(255,170,90,.18),rgba(0,0,0,0) 60%),linear-gradient(90deg,rgba(20,12,8,.0) 30%,rgba(20,12,8,.35))}}
-.det{{position:absolute;left:0;top:0;width:{'40%' if story else '38%'};height:100%;object-fit:cover;object-position:40% 45%;
+.det{{position:absolute;left:0;top:0;width:{'40%' if story else '38%'};height:100%;object-fit:cover;object-position:50% 50%;
   -webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 100%);filter:saturate(1.05) contrast(1.05)}}
 .T{{position:absolute;right:{px(50)};top:0;bottom:0;width:{'62%' if story else '64%'};display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f6efe6}}
 .sig{{font:400 {'150px' if story else '150px'}/0.9 Sacr;white-space:nowrap;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.4);margin-bottom:{px(4)}}}
