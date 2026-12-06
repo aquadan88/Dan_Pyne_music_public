@@ -24,14 +24,14 @@
  },
  "last": {
   "solo": {
-   "style": "goldframe",
-   "photo": "greenwall-singing",
-   "date": "2026-11-27"
+   "style": "neon",
+   "photo": "hob-stage-bw",
+   "date": "2026-12-11"
   },
   "story": {
-   "style": "spotlight",
-   "photo": "farmers-singing-hat",
-   "date": "2026-11-27"
+   "style": "navy",
+   "photo": "greenwall-singing",
+   "date": "2026-12-11"
   },
   "weekly": null,
   "monthly": {
@@ -75,6 +75,20 @@
    "type": "monthly",
    "style": "editorial",
    "photo": "farmers-singing-hat"
+  },
+  {
+   "date": "2026-12-11",
+   "venue": "House of Blues",
+   "type": "solo",
+   "style": "neon",
+   "photo": "hob-stage-bw"
+  },
+  {
+   "date": "2026-12-11",
+   "venue": "House of Blues",
+   "type": "story",
+   "style": "navy",
+   "photo": "greenwall-singing"
   }
  ]
 }
