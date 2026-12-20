@@ -89,6 +89,20 @@
    "type": "story",
    "style": "navy",
    "photo": "greenwall-singing"
+  },
+  {
+   "date": "2027-01-23",
+   "venue": "House of Blues",
+   "type": "solo",
+   "style": "duotone (custom PIL, not in render.py)",
+   "photo": "hob-stage-bw (full photo)"
+  },
+  {
+   "date": "2027-01-23",
+   "venue": "House of Blues",
+   "type": "story",
+   "style": "duotone (custom PIL, not in render.py)",
+   "photo": "hob-stage-bw (full photo)"
   }
  ]
 }
