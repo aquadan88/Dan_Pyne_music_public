@@ -1,0 +1,15 @@
+{
+ "kind": "monthly",
+ "style": "marquee",
+ "photo": "greenwall-singing",
+ "month": "January",
+ "gigs": [
+  {
+   "date": "2027-01-23",
+   "venue": "House of Blues",
+   "city": "Cleveland, OH",
+   "time": "9 PM-12 AM",
+   "address": "308 Euclid Ave, Cleveland"
+  }
+ ]
+}

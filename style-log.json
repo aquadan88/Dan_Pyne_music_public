@@ -35,9 +35,9 @@
   },
   "weekly": null,
   "monthly": {
-   "style": "editorial",
-   "photo": "farmers-singing-hat",
-   "date": "2026-12-01"
+   "style": "marquee",
+   "photo": "greenwall-singing",
+   "date": "2027-01-01"
   }
  },
  "history": [
@@ -103,6 +103,13 @@
    "type": "story",
    "style": "duotone (custom PIL, not in render.py)",
    "photo": "hob-stage-bw (full photo)"
+  },
+  {
+   "date": "2027-01-01",
+   "venue": "January monthly (House of Blues)",
+   "type": "monthly",
+   "style": "marquee",
+   "photo": "greenwall-singing"
   }
  ]
 }
