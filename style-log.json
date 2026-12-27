@@ -110,6 +110,20 @@
    "type": "monthly",
    "style": "marquee",
    "photo": "greenwall-singing"
+  },
+  {
+   "date": "2027-02-05",
+   "venue": "House of Blues",
+   "type": "solo",
+   "style": "crimson stage (custom PIL, not in render.py)",
+   "photo": "farmers-singing-hat (cutout)"
+  },
+  {
+   "date": "2027-02-05",
+   "venue": "House of Blues",
+   "type": "story",
+   "style": "crimson stage (custom PIL, not in render.py)",
+   "photo": "farmers-singing-hat (cutout)"
   }
  ]
 }
